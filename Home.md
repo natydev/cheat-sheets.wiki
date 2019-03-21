@@ -1,1 +1,1 @@
-Welcome to the cheat-sheets wiki!
+[Ruby Metaprogramming](https://github.com/natydev/cheat-sheets/wiki/Ruby-metaprogramming#ruby-metaprogramming)
