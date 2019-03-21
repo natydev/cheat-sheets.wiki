@@ -900,7 +900,7 @@ module Vehicle
 end
 
 Vehicle::SOME_CONSTANT = 1
-# warning: already initialized constant Vehicle::SOME_CONSTANT
+#=> warning: already initialized constant Vehicle::SOME_CONSTANT
 ```
 
 in some classes (example in rails/ActiveSupport) is possible to suppress the warning:
@@ -990,6 +990,7 @@ end
 class SomeClass
   include SomeModule
 end
+#=> including SomeModule on SomeClass
 ```
 
 ### const_missing
@@ -998,21 +999,25 @@ end
 Is executed when a constant is not found, when we exeute an undefined constant the method _Object.const\_missing_ is trigged
 
 ```ruby
-class Object
+class Car
   def self.const_missing(const)
     puts "The #{const} constant has not been found"
   end
+  VARIANTS = ['Coupe', 'SUV', 'Crossover', 'Cabriolet']
 end
 
-User
-#=> "The User constant has not been found"
+Car::VARIANTS
+#=> ['Coupe', 'SUV', 'Crossover', 'Cabriolet']
+
+Car::COLORS
+#=> The COLORS constant has not been found
 ```
 
 ### extended
 
 - Is executed when a module is extended in another
 - receive the object as argument.
-- is similar to _Module.extend_object_
+- is similar to _Module.extend\_object_
 
 
 ```ruby
@@ -1043,10 +1048,11 @@ class Vehicle
   end
 end
 
-class Car < Vehicle
-end
+class Car < Vehicle; end
+class Bike < Vehicle; end
 
-Vehicle.descendants #=> ["Car"]
+Vehicle.descendants
+#=> ["Car", "Bike"]
 ```
 
 ### initialize_clone
@@ -1093,17 +1099,17 @@ class SomeClass
   def self.method_added(method)
     puts "A new method has been added: #{method}"
   end
-
-  def do_something
-  end
-  #=> "A new method has been added: do_something"
 end
+
+SomeClass.class_eval{ define_method(:do_something){} }
+#=> "A new method has been added: do_something"
+
 ```
 
 
 ### method_missing
 
-_Object#method_missing_ is the more know and used hook, it intercept inexistant methods
+_Object#method\_missing_ is the more know and used hook, it intercept inexistant methods
 
 ```ruby
 class Finder
@@ -1122,14 +1128,14 @@ practical example:
 ```ruby
 class Car
   MAPPING = {
-    :brand    => "Audi",
-    :model     => 'S3 quattro',
-    :power => "296 hp",
-    :engine   => "2.0 TFSI"
+    brand:  'Audi',
+    model:  'S3 quattro',
+    power:  '296 hp',
+    engine: '2.0 TFSI'
   }
 
   def method_missing(method, *args)
-    return MAPPING[method] if MAPPING.key?(method)
+    return MAPPING[method] if MAPPING.key?(method.to_sym)
     super
   end
 
@@ -1190,7 +1196,7 @@ SomeClass.class_eval { undef_method :do_something }
 #=> The method do_something has been undefined
 ```
 
-### singleton_method_added
+### singleton_method\_added
 
 - is executed evey time a singleton method is added
 - receive name of method as argument
@@ -1200,19 +1206,19 @@ class SomeClass
   def self.singleton_method_added(method)
     puts "The singleton method #{method} has been added to #{self.inspect}"
   end
-  #=> The singleton method singleton_method_added has been added
 
   def singleton_method_added(method)
     puts "The singleton method #{method} has been added to the instance"
   end
 end
-    
+#=> The singleton method singleton_method_added has been added to SomeClass
+
 object = SomeClass.new
 def object.do_something; end
 #=> "The singleton method do_something has been added to the instance"
 ```
 
-### singleton_method_removed
+### singleton_method\_removed
 
 - is executed evey time a singleton method is removed
 - receive name of method as argument
