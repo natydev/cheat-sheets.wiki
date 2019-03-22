@@ -844,7 +844,7 @@ meth.(3,7){ |i| puts "sum is: #{i.to_s}" }
 #=> sum is: 10
 ```
 
-_#instance\_method_ convert an instance method from a **class** into an object (class [UnboundMethod](https://ruby-doc.org/core-2.6/UnboundMethod.html)):
+_#instance\_method_ convert an instance method from a **class** (or a module) into an object (class [UnboundMethod](https://ruby-doc.org/core-2.6/UnboundMethod.html)):
 
 ```ruby
 class Car
@@ -1253,3 +1253,5 @@ end
 SomeClass.singleton_class.class_eval { undef_method :do_something }
 #=> The singleton method do_something has been undefined
 ```
+
+
